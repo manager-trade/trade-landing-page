@@ -11,7 +11,7 @@ export const SITE_TAGLINE =
   "Software de gestão de promotores de vendas";
 
 export const DEFAULT_DESCRIPTION =
-  "Software de Trade Marketing para gestão de promotores de vendas. Roteiros, check-in GPS, estoque e desempenho em tempo real com o Trade+.";
+  "Software de Trade Marketing para gestão de promotores de vendas. Roteiros, check-in com foto e GPS, validade em gôndola e desempenho com o Trade+.";
 
 export const ORGANIZATION = {
   legalName: "Trade Manager Soluções em Trade Marketing Ltda.",
@@ -56,7 +56,7 @@ export const SITE_PAGES: readonly SitePage[] = [
     path: "/software-gestao-promotores",
     title: "Software de Gestão de Promotores",
     description:
-      "Software de gestão de promotores de vendas com roteiros, check-in GPS, estoque no ponto de venda e relatórios em tempo real. Conheça o Trade+.",
+      "Software de gestão de promotores de vendas com roteiros, check-in com foto e GPS, validade em gôndola e relatórios. Conheça o Trade+.",
     changeFrequency: "monthly",
     priority: 0.9,
   },
@@ -217,7 +217,7 @@ export function buildSoftwareApplicationJsonLd() {
     featureList: [
       "Check-in e check-out com geolocalização",
       "Roteirização de visitas",
-      "Controle de estoque no ponto de venda",
+      "Controle de validade em gôndola",
       "Relatórios e indicadores de desempenho",
       "Conferência de produtos por código de barras",
       "Gestão de validade",

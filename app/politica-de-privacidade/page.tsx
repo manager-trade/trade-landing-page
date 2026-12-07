@@ -130,10 +130,10 @@ export default function PrivacidadePage() {
     <PageLayout>
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="mb-10">
-          <span className="text-xs font-bold uppercase tracking-widest text-orange-600">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">
             Legal
           </span>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-gray-900">
+          <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#111827]">
             Política de Privacidade
           </h1>
           <p className="mt-3 text-sm text-gray-500">
@@ -146,8 +146,8 @@ export default function PrivacidadePage() {
           </p>
         </div>
 
-        <nav className="mb-10 p-5 bg-orange-50 border border-orange-100 rounded-xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-orange-600 mb-3">
+        <nav className="mb-10 p-5 bg-[#FFF7ED] border border-[#EBE8E4] rounded-xl">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#EA580C] mb-3">
             Sumário
           </p>
           <ol className="space-y-1">
@@ -155,7 +155,7 @@ export default function PrivacidadePage() {
               <li key={s.title}>
                 <a
                   href={`#${s.title.replace(/\s+/g, "-").toLowerCase()}`}
-                  className="text-sm text-gray-700 hover:text-orange-600 transition-colors"
+                  className="text-sm text-gray-700 hover:text-[#EA580C] transition-colors"
                 >
                   {s.title}
                 </a>
@@ -170,7 +170,7 @@ export default function PrivacidadePage() {
               key={s.title}
               id={s.title.replace(/\s+/g, "-").toLowerCase()}
             >
-              <h2 className="text-lg font-bold text-gray-900 mb-3">
+              <h2 className="text-lg font-bold text-[#111827] mb-3">
                 {s.title}
               </h2>
               <div className="text-sm text-gray-600 leading-relaxed whitespace-pre-line">

@@ -41,7 +41,6 @@ export const metadata: Metadata = {
     "roteirização de visitas",
     "check-in PDV",
     "ponto de venda",
-    "controle de estoque",
     "software trade marketing",
     "aplicativo promotor",
   ],
@@ -87,6 +86,7 @@ export const metadata: Metadata = {
     ],
     apple: "/apple-touch-icon.png",
   },
+  manifest: "/site.webmanifest",
   other: {
     "geo.region": "BR-RR",
     "geo.placename": "Boa Vista",
@@ -94,7 +94,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1220",
+  themeColor: "#EA580C",
 };
 
 export default function RootLayout({

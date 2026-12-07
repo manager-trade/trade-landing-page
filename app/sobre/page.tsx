@@ -69,15 +69,15 @@ export default function SobrePage() {
   return (
     <PageLayout>
       {/* Hero */}
-      <section className="bg-gray-50 py-16 border-b border-orange-100">
+      <section className="bg-[#F6F5F3] py-16 border-b border-[#EBE8E4]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 mb-4">
             <BrandLogo variant="simbolo" height={26} />
-            <span className="text-xs font-bold uppercase tracking-widest text-orange-600">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">
               Empresa
             </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111827] mb-4">
             Sobre a Trade Manager
           </h1>
           <p className="text-gray-600 leading-relaxed text-lg">
@@ -93,7 +93,7 @@ export default function SobrePage() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
         {/* Nossa história */}
         <section>
-          <h2 className="text-2xl font-extrabold text-gray-900 mb-4">
+          <h2 className="text-2xl font-extrabold text-[#111827] mb-4">
             Nossa história
           </h2>
           <div className="text-gray-600 leading-relaxed space-y-4 text-sm">
@@ -120,8 +120,8 @@ export default function SobrePage() {
         </section>
 
         {/* Missão */}
-        <section className="bg-orange-50 border border-orange-100 rounded-2xl p-8">
-          <h2 className="text-xl font-extrabold text-gray-900 mb-2">
+        <section className="bg-[#FFF7ED] border border-[#EBE8E4] rounded-2xl p-8">
+          <h2 className="text-xl font-extrabold text-[#111827] mb-2">
             Nossa missão
           </h2>
           <p className="text-gray-700 text-base leading-relaxed">
@@ -137,21 +137,21 @@ export default function SobrePage() {
 
         {/* O que fazemos */}
         <section>
-          <h2 className="text-2xl font-extrabold text-gray-900 mb-6">
+          <h2 className="text-2xl font-extrabold text-[#111827] mb-6">
             O que fazemos
           </h2>
           <div className="grid sm:grid-cols-2 gap-5">
             {features.map((f) => (
               <div
                 key={f.label}
-                className="flex gap-4 p-5 bg-white border border-gray-100 rounded-xl shadow-sm"
+                className="flex gap-4 p-5 bg-white border border-[#EBE8E4] rounded-xl shadow-sm"
               >
-                <div className="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center shrink-0">
-                  <f.icon className="w-5 h-5 text-orange-600" />
+                <div className="w-10 h-10 rounded-xl bg-[#FFEDD5] flex items-center justify-center shrink-0">
+                  <f.icon className="w-5 h-5 text-[#EA580C]" />
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-900 mb-1">
-                    {f.label} <span className="text-orange-600">Trade+</span>
+                  <p className="font-semibold text-[#111827] mb-1">
+                    {f.label} <span className="text-[#EA580C]">Trade+</span>
                   </p>
                   <p className="text-sm text-gray-500">{f.desc}</p>
                 </div>
@@ -162,20 +162,20 @@ export default function SobrePage() {
 
         {/* Valores */}
         <section>
-          <h2 className="text-2xl font-extrabold text-gray-900 mb-6">
+          <h2 className="text-2xl font-extrabold text-[#111827] mb-6">
             Nossos valores
           </h2>
           <div className="grid sm:grid-cols-2 gap-5">
             {values.map((v) => (
               <div
                 key={v.title}
-                className="p-5 bg-white border border-gray-100 rounded-xl shadow-sm"
+                className="p-5 bg-white border border-[#EBE8E4] rounded-xl shadow-sm"
               >
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center shrink-0">
-                    <v.icon className="w-4 h-4 text-orange-600" />
+                  <div className="w-8 h-8 rounded-lg bg-[#FFEDD5] flex items-center justify-center shrink-0">
+                    <v.icon className="w-4 h-4 text-[#EA580C]" />
                   </div>
-                  <p className="font-semibold text-gray-900">{v.title}</p>
+                  <p className="font-semibold text-[#111827]">{v.title}</p>
                 </div>
                 <p className="text-sm text-gray-500 leading-relaxed">
                   {v.desc}
@@ -187,7 +187,7 @@ export default function SobrePage() {
 
         {/* CTA */}
         <section className="text-center py-4">
-          <h2 className="text-xl font-extrabold text-gray-900 mb-3">
+          <h2 className="text-xl font-extrabold text-[#111827] mb-3">
             Pronto para transformar sua operação?
           </h2>
           <p className="text-gray-500 text-sm mb-6">
@@ -196,7 +196,7 @@ export default function SobrePage() {
           </p>
           <a
             href={REGISTER_URL}
-            className="inline-flex items-center gap-2 px-7 py-3 rounded-lg bg-orange-600 text-white font-semibold text-sm hover:bg-orange-700 transition-colors shadow-md shadow-orange-200"
+            className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#EA580C] text-white font-semibold text-sm hover:bg-[#C2410C] transition-colors shadow-[0_12px_32px_-12px_rgba(234,88,12,0.9)]"
           >
             {TRIAL_LABEL}
           </a>
