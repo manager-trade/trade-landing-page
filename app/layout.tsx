@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -14,10 +14,10 @@ import {
 } from "@/lib/seo";
 import "@/styles/globals.css";
 
-const archivo = Archivo({
+const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-archivo",
+  variable: "--font-poppins",
 });
 
 export const metadata: Metadata = {
@@ -103,7 +103,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" className={archivo.variable}>
+    <html lang="pt-BR" className={poppins.variable}>
       <body className="antialiased font-sans">
         <JsonLd
           data={[
