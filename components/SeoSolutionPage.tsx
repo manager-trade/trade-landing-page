@@ -69,7 +69,7 @@ const primaryCta =
   "inline-flex items-center gap-2 rounded-full bg-[#EA580C] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_-12px_rgba(234,88,12,0.9)] transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#C2410C]";
 
 const secondaryCta =
-  "inline-flex items-center gap-2 rounded-full border border-[#EBE8E4] bg-white px-6 py-3 text-sm font-semibold text-[#111827] transition-colors hover:border-[#EA580C]";
+  "inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-orange-400";
 
 export function SeoSolutionPage({ page }: { page: SeoPageContent }) {
   return (
@@ -79,21 +79,17 @@ export function SeoSolutionPage({ page }: { page: SeoPageContent }) {
       <div className="text-[#111827]">
         {/* Hero — mesmo fundo e animação da home */}
         <section
-          className="relative overflow-hidden border-b border-[#EBE8E4] py-20 sm:py-24"
-          style={{
-            backgroundImage:
-              "radial-gradient(ellipse 60% 55% at 15% 0%, rgba(234,88,12,0.10), transparent 60%), radial-gradient(ellipse 50% 50% at 95% 40%, rgba(22,163,74,0.08), transparent 60%)",
-          }}
+          className="map-ground relative overflow-hidden py-20 text-white sm:py-24"
         >
-          <MapRoutes tone="light" className="pointer-events-none absolute inset-0 h-full w-full opacity-50" />
+          <MapRoutes className="pointer-events-none absolute inset-0 h-full w-full opacity-70" />
           <div className="reveal-up relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">
+            <span className="text-xs font-bold uppercase tracking-widest text-orange-400">
               {page.eyebrow}
             </span>
-            <h1 className="mt-3 text-balance text-3xl font-extrabold leading-tight tracking-tight text-[#111827] sm:text-4xl lg:text-[2.75rem]">
+            <h1 className="mt-3 text-balance text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
               {page.h1}
             </h1>
-            <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-slate-300 sm:text-lg">
               {page.intro}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -114,7 +110,7 @@ export function SeoSolutionPage({ page }: { page: SeoPageContent }) {
                 Falar no WhatsApp
               </a>
             </div>
-            <p className="mt-3 text-xs text-slate-500">{TRIAL_NOTE}</p>
+            <p className="mt-3 text-xs text-slate-400">{TRIAL_NOTE}</p>
           </div>
         </section>
 

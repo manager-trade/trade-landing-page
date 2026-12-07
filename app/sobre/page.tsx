@@ -69,18 +69,18 @@ export default function SobrePage() {
   return (
     <PageLayout>
       {/* Hero */}
-      <section className="bg-[#F6F5F3] py-16 border-b border-[#EBE8E4]">
+      <section className="map-ground relative overflow-hidden py-16 text-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 mb-4">
             <BrandLogo variant="simbolo" height={26} />
-            <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">
+            <span className="text-xs font-bold uppercase tracking-widest text-orange-400">
               Empresa
             </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111827] mb-4">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
             Sobre a Trade Manager
           </h1>
-          <p className="text-gray-600 leading-relaxed text-lg">
+          <p className="text-slate-300 leading-relaxed text-lg">
             Somos uma empresa brasileira de tecnologia para Trade Marketing,
             sediada em Boa Vista – RR. Desenvolvemos o <strong>Trade+</strong> —
             nossa plataforma completa de gestão de promotores de vendas em campo
