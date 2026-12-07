@@ -27,10 +27,10 @@ export default function ParceirosPage() {
   return (
     <PageLayout>
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-        <span className="text-xs font-bold uppercase tracking-widest text-orange-600">
+        <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">
           Empresa
         </span>
-        <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold text-gray-900">
+        <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#111827]">
           Parceiros
         </h1>
         <p className="mt-4 text-gray-500 max-w-md mx-auto">

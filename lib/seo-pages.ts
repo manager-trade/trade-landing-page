@@ -35,7 +35,7 @@ export const SEO_SOLUTION_PAGES: SeoPageContent[] = [
     path: "/software-gestao-promotores",
     title: "Software de Gestão de Promotores",
     description:
-      "Software de gestão de promotores de vendas com roteiros, check-in GPS, estoque no PDV e relatórios em tempo real. Conheça o Trade+.",
+      "Software de gestão de promotores de vendas com roteiros, check-in com foto e GPS, validade em gôndola e relatórios. Conheça o Trade+.",
     eyebrow: "Software para equipes de campo",
     h1: "Software de gestão de promotores de vendas",
     intro:
@@ -57,8 +57,8 @@ export const SEO_SOLUTION_PAGES: SeoPageContent[] = [
       },
       {
         icon: Package,
-        title: "Estoque e validade",
-        desc: "Conferência de produtos, rupturas e itens próximos do vencimento.",
+        title: "Validade em gôndola",
+        desc: "Conferência de produtos, validade e itens próximos do vencimento.",
       },
       {
         icon: BarChart2,
@@ -233,7 +233,7 @@ export const SEO_SOLUTION_PAGES: SeoPageContent[] = [
       {
         icon: Package,
         title: "Dados de produto na loja",
-        desc: "Estoque, código de barras, lote e validade registrados na visita.",
+        desc: "Código de barras, quantidade, lote e validade registrados na visita.",
       },
       {
         icon: BarChart2,
@@ -264,7 +264,7 @@ export const SEO_SOLUTION_PAGES: SeoPageContent[] = [
       {
         question: "Software de Trade Marketing é a mesma coisa que CRM?",
         answer:
-          "Não. CRM foca relacionamento comercial; o software de Trade Marketing foca execução no PDV, roteiros, presença e dados de gôndola/estoque.",
+          "Não. CRM foca relacionamento comercial; o software de Trade Marketing foca execução no PDV, roteiros, presença e dados de gôndola e validade.",
       },
       {
         question: "O Trade+ substitui o ERP?",
