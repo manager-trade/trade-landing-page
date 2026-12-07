@@ -53,28 +53,28 @@ export default function LandingPage() {
       <SiteHeader />
 
       {/* Hero */}
-      <div className="relative overflow-hidden" style={{ backgroundImage: "radial-gradient(ellipse 60% 55% at 15% 0%, rgba(234,88,12,0.10), transparent 60%), radial-gradient(ellipse 50% 50% at 95% 40%, rgba(22,163,74,0.08), transparent 60%)" }}>
-      <MapRoutes tone="light" className="pointer-events-none absolute inset-0 h-full w-full" />
+      <div className="map-ground relative overflow-hidden text-white">
+      <MapRoutes className="pointer-events-none absolute inset-0 h-full w-full opacity-80" />
       <section className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-16 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:px-8 lg:pt-20">
         <div className="reveal-up">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#EBE8E4] bg-white px-3 py-1 text-xs font-semibold text-slate-600">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-slate-300">
             <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" /> Gestão de trade marketing no PDV
           </span>
-          <h1 className="mt-5 text-balance text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
+          <h1 className="mt-5 text-balance text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl">
             Cada visita no PDV <span className="text-[#EA580C]">comprovada</span>. Cada validade sob controle.
           </h1>
-          <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-600">
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-300">
             Rotas, check-in com foto e GPS, antes e depois por categoria e régua de validade em gôndola — no painel web e no app do promotor.
           </p>
-          <div className="mt-8"><Cta /></div>
-          <p className="mt-3 text-xs text-slate-500">{TRIAL_NOTE}</p>
+          <div className="mt-8"><Cta dark /></div>
+          <p className="mt-3 text-xs text-slate-400">{TRIAL_NOTE}</p>
         </div>
-        <div className="reveal-up" style={{ animationDelay: "0.15s" }}><PainelHomeMock /></div>
+        <div className="reveal-up drop-shadow-[0_30px_80px_rgba(234,88,12,0.35)]" style={{ animationDelay: "0.15s" }}><PainelHomeMock /></div>
       </section>
       </div>
 
       {/* Prova rápida */}
-      <section className="border-y border-[#EBE8E4] bg-white">
+      <section className="border-y border-white/10 bg-[#111827] text-white">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 lg:grid-cols-5 lg:px-8">
           {[
             [Camera, "Foto + GPS", "em todo check-in e check-out"],
@@ -86,10 +86,10 @@ export default function LandingPage() {
             const I = Icon as typeof Camera;
             return (
               <div key={t as string} className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-[#EA580C]"><I className="h-4.5 w-4.5" /></span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EA580C]/15 text-orange-400"><I className="h-4.5 w-4.5" /></span>
                 <div>
                   <p className="text-sm font-bold">{t as string}</p>
-                  <p className="text-xs text-slate-500">{d as string}</p>
+                  <p className="text-xs text-slate-400">{d as string}</p>
                 </div>
               </div>
             );
@@ -98,9 +98,10 @@ export default function LandingPage() {
       </section>
 
       {/* Para quem é */}
+      <div className="bg-[#0b1220] text-white">
       <section id="para-quem" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8">
-        <p className="text-sm font-semibold text-[#EA580C]">Para quem é</p>
-        <h2 className="mt-2 max-w-2xl text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">Feito para quem tem equipe de trade atuando no PDV</h2>
+        <p className="text-sm font-semibold text-orange-400">Para quem é</p>
+        <h2 className="mt-2 max-w-2xl text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Feito para quem tem equipe de trade atuando no PDV</h2>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {[
             [Building2, "Representação", "Organize produtos por representada e mostre a cada indústria o que foi feito em cada loja — com foto, GPS e horário."],
@@ -109,15 +110,16 @@ export default function LandingPage() {
           ].map(([Icon, t, d]) => {
             const I = Icon as typeof Building2;
             return (
-              <div key={t as string} className="rounded-2xl border border-[#EBE8E4] bg-white p-7">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#111827] text-white"><I className="h-5 w-5" /></span>
+              <div key={t as string} className="rounded-2xl border border-white/10 bg-white/[0.04] p-7">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EA580C] text-white"><I className="h-5 w-5" /></span>
                 <p className="mt-5 text-xl font-bold">{t as string}</p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{d as string}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-300">{d as string}</p>
               </div>
             );
           })}
         </div>
       </section>
+      </div>
 
       {/* Recursos */}
       <section id="recursos" className="scroll-mt-20 border-t border-[#EBE8E4] bg-white py-20">

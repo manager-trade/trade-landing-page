@@ -55,29 +55,29 @@ export const FOOTER_COLUMNS = [
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-[#EBE8E4] bg-[#F6F5F3]/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-white/5 bg-[#0b1220]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" aria-label="Trade+"><BrandMark size="md" tone="light" /></Link>
-        <nav className="hidden gap-8 text-sm font-medium text-slate-600 md:flex">
+        <Link href="/" aria-label="Trade+"><BrandMark size="md" /></Link>
+        <nav className="hidden gap-8 text-sm font-medium text-slate-300 md:flex">
           {NAV.map((n) => (
             <a key={n.href} href={n.href} className="hover:text-[#EA580C]">{n.label}</a>
           ))}
         </nav>
         <div className="hidden items-center gap-3 md:flex">
-          <a href={LOGIN_URL} className="text-sm font-semibold text-slate-700 hover:text-[#EA580C]">Entrar</a>
+          <a href={LOGIN_URL} className="text-sm font-semibold text-slate-200 hover:text-orange-400">Entrar</a>
           <a href={REGISTER_URL} className="rounded-full bg-[#EA580C] px-4 py-2 text-sm font-semibold text-white hover:bg-[#C2410C]">{TRIAL_LABEL}</a>
         </div>
-        <button type="button" className="rounded-lg p-2 text-slate-700 md:hidden" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} onClick={() => setMenuOpen((o) => !o)}>
+        <button type="button" className="rounded-lg p-2 text-slate-200 md:hidden" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} onClick={() => setMenuOpen((o) => !o)}>
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
       {menuOpen && (
-        <div className="border-t border-[#EBE8E4] bg-[#F6F5F3] px-4 py-4 md:hidden">
+        <div className="border-t border-white/10 bg-[#0b1220] px-4 py-4 md:hidden">
           <nav className="flex flex-col gap-1">
             {NAV.map((n) => (
-              <a key={n.href} href={n.href} onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-white">{n.label}</a>
+              <a key={n.href} href={n.href} onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/5">{n.label}</a>
             ))}
-            <a href={LOGIN_URL} className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700">Entrar</a>
+            <a href={LOGIN_URL} className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-200">Entrar</a>
             <a href={REGISTER_URL} className="mt-2 rounded-full bg-[#EA580C] px-4 py-2.5 text-center text-sm font-semibold text-white">{TRIAL_LABEL}</a>
           </nav>
         </div>
@@ -88,20 +88,20 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[#EBE8E4] bg-white py-14 text-slate-600">
+    <footer className="border-t border-white/5 bg-[#0b1220] py-14 text-slate-400">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div>
-            <Link href="/" aria-label="Trade+"><BrandMark size="lg" tone="light" /></Link>
+            <Link href="/" aria-label="Trade+"><BrandMark size="lg" /></Link>
             <p className="mt-4 text-sm leading-relaxed">Trade+ — gestão de promotores e execução nos pontos de venda, pela Trade Manager.</p>
             <div className="mt-5 flex gap-2">
-              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F6F5F3] transition-colors hover:bg-[#EA580C] hover:text-white"><Instagram className="h-4 w-4" /></a>
-              <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F6F5F3] transition-colors hover:bg-[#EA580C] hover:text-white"><Facebook className="h-4 w-4" /></a>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 transition-colors hover:bg-[#EA580C] hover:text-white"><Instagram className="h-4 w-4" /></a>
+              <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 transition-colors hover:bg-[#EA580C] hover:text-white"><Facebook className="h-4 w-4" /></a>
             </div>
           </div>
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title}>
-              <h4 className="mb-4 text-sm font-semibold text-[#111827]">{col.title}</h4>
+              <h4 className="mb-4 text-sm font-semibold text-white">{col.title}</h4>
               <ul className="space-y-2">
                 {col.links.map((link) => (
                   <li key={link.label}><Link href={link.href} className="text-sm transition-colors hover:text-[#EA580C]">{link.label}</Link></li>
@@ -110,7 +110,7 @@ export function SiteFooter() {
             </div>
           ))}
         </div>
-        <div className="border-t border-[#EBE8E4] pt-6 text-center text-xs text-slate-500">© 2026 Trade Manager Soluções em Trade Marketing Ltda. Todos os direitos reservados.</div>
+        <div className="border-t border-white/5 pt-6 text-center text-xs text-slate-500">© 2026 Trade Manager Soluções em Trade Marketing Ltda. Todos os direitos reservados.</div>
       </div>
     </footer>
   );
