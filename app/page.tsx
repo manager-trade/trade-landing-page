@@ -1,105 +1,43 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
+import { PhoneRoteiroMock, PhoneCheckinMock } from "@/components/ProductMocks";
 import {
-  WebPanelMock,
-  WebPanelMini,
-  PhoneRoteiroMock,
-  PhoneCheckinMock,
-} from "@/components/ProductMocks";
-import {
-  FACEBOOK_URL,
-  INSTAGRAM_URL,
-  LOGIN_URL,
-  REGISTER_URL,
-  TRIAL_LABEL,
-  TRIAL_NOTE,
-  WHATSAPP_URL,
-} from "@/lib/links";
-import {
-  Menu,
-  X,
-  ArrowRight,
-  MapPin,
-  Camera,
-  Route,
-  BarChart3,
-  Mail,
-  Phone,
-  Clock,
-  Instagram,
-  Facebook,
-  MessageCircle,
-} from "lucide-react";
+  PainelHomeMock,
+  ComecePorAquiMock,
+  VisitaDetalheMock,
+  RotasCoberturaMock,
+  RankingMock,
+} from "@/components/PanelMocksV2";
+import { FACEBOOK_URL, INSTAGRAM_URL, LOGIN_URL, REGISTER_URL, TRIAL_LABEL, TRIAL_NOTE, WHATSAPP_URL } from "@/lib/links";
+import { ArrowRight, Camera, MapPin, CalendarClock, Trophy, FileSpreadsheet, Building2, Truck, Factory, Check, MessageCircle, Clock, Mail, Menu, X, Instagram, Facebook } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import Link from "next/link";
+import { MapRoutes } from "@/components/MapRoutes";
+
+const ORANGE = "#EA580C";
 
 const NAV = [
-  { label: "Como funciona", href: "#rota" },
-  { label: "Web", href: "#web" },
+  { label: "Para quem é", href: "#para-quem" },
+  { label: "Recursos", href: "#recursos" },
   { label: "App", href: "#app" },
-  { label: "Contato", href: "#contato" },
-];
-
-/** Fluxo real: route-plans (web) → /routes/list (app) → checkin/checkout foto+GPS → visitas/relatórios */
-const ROUTE_STOPS = [
-  {
-    pin: "01",
-    title: "Planejar",
-    desc: "Organize promotores, roteiros e pontos de venda no painel — quem visita qual loja, em qual dia.",
-    icon: Route,
-  },
-  {
-    pin: "02",
-    title: "Executar",
-    desc: "O promotor segue o roteiro no app, loja a loja, com status pendente, em andamento e concluída.",
-    icon: MapPin,
-  },
-  {
-    pin: "03",
-    title: "Evidenciar",
-    desc: "Check-in e check-out com foto e GPS no ponto de venda. Fotos do antes e depois e checklist de execução.",
-    icon: Camera,
-  },
-  {
-    pin: "04",
-    title: "Medir",
-    desc: "Acompanhe a equipe de promotores: visitas, desempenho, validade e estoque no painel web.",
-    icon: BarChart3,
-  },
-];
-
-const WEB_POINTS = [
-  "Gestão de promotores, perfis e equipe de campo",
-  "Roteiros semanais e cobertura dos pontos de venda",
-  "Visitas com resumo, fotos e checkout do supervisor",
-  "Lojas, produtos e relatórios de validade e estoque",
-];
-
-const APP_POINTS = [
-  "Roteiro do dia com ordem e status da visita",
-  "Check-in/out com câmera e geolocalização",
-  "Validade: departamentos, EAN e conferência",
-  "Execução com fotos do antes e depois e checklist",
+  { label: "Como começar", href: "#comecar" },
 ];
 
 const FOOTER_COLUMNS = [
   {
     title: "Produto",
     links: [
-      { label: "Como funciona", href: "/#rota" },
-      { label: "Plataforma Web", href: "/#web" },
+      { label: "Recursos", href: "/#recursos" },
       { label: "App Mobile", href: "/#app" },
+      { label: "Como começar", href: "/#comecar" },
     ],
   },
   {
     title: "Soluções",
     links: [
       { label: "Gestão de Promotores", href: "/software-gestao-promotores" },
-      {
-        label: "App para Promotor",
-        href: "/aplicativo-para-promotor-de-vendas",
-      },
+      { label: "App para Promotor", href: "/aplicativo-para-promotor-de-vendas" },
       { label: "Trade Marketing", href: "/software-de-trade-marketing" },
       { label: "Roteirização", href: "/roteirizacao-de-promotores" },
       { label: "Check-in GPS", href: "/check-in-gps-pdv" },
@@ -124,508 +62,249 @@ const FOOTER_COLUMNS = [
   },
 ];
 
-function MapRoutes({ className = "" }: { className?: string }) {
+function Cta({ dark = false }: { dark?: boolean }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 1200 700"
-      fill="none"
-      aria-hidden
-      preserveAspectRatio="xMidYMid slice"
-    >
-      <path
-        className="route-draw"
-        d="M80 520 C220 480, 280 360, 420 340 S620 380, 700 280 S880 140, 1080 180"
-        stroke="var(--map-line)"
-        strokeWidth="2.5"
-      />
-      <path
-        className="route-draw"
-        d="M140 160 C300 200, 360 300, 520 320 S760 260, 900 400 S1020 560, 1140 520"
-        stroke="rgba(36,166,79,0.35)"
-        strokeWidth="2"
-      />
-      {[
-        [180, 500],
-        [420, 340],
-        [700, 280],
-        [900, 400],
-        [1080, 180],
-      ].map(([x, y], i) => (
-        <g key={i} transform={`translate(${x} ${y})`}>
-          <circle className="pin-pulse" r="18" fill="rgba(249,115,22,0.35)" />
-          <circle r="7" fill={i % 2 ? "#24a64f" : "#f97316"} />
-          <circle r="2.5" fill="#fff" />
-        </g>
-      ))}
-    </svg>
+    <div className="flex flex-wrap items-center gap-3">
+      <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#EA580C] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_-12px_rgba(234,88,12,0.9)] hover:bg-[#C2410C]">
+        {TRIAL_LABEL} <ArrowRight className="h-4 w-4" />
+      </a>
+      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold ${dark ? "border-white/20 text-white hover:border-orange-400" : "border-[#EBE8E4] bg-white text-[#111827] hover:border-[#EA580C]"}`}>
+        <MessageCircle className="h-4 w-4" /> Falar no WhatsApp
+      </a>
+    </div>
+  );
+}
+
+function Feature({ kicker, title, text, bullets, mock, flip = false }: { kicker: string; title: string; text: string; bullets: string[]; mock: ReactNode; flip?: boolean }) {
+  return (
+    <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div className={flip ? "lg:order-2" : ""}>
+        <p className="text-sm font-semibold text-[#EA580C]">{kicker}</p>
+        <h3 className="mt-2 text-balance text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">{title}</h3>
+        <p className="mt-3 max-w-md text-base leading-relaxed text-slate-600">{text}</p>
+        <ul className="mt-6 space-y-2.5">
+          {bullets.map((b) => (
+            <li key={b} className="flex items-start gap-2.5 text-sm text-slate-700">
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" /> {b}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className={flip ? "lg:order-1" : ""}>{mock}</div>
+    </div>
   );
 }
 
 export default function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
-
   return (
-    <div className="min-h-screen bg-[#0b1220] font-sans text-slate-100">
-      {/* ── HEADER ─────────────────────────────────────────────── */}
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-[#0b1220]/85 backdrop-blur-xl">
+    <main className="bg-[#F6F5F3] text-[#111827]">
+      {/* Header */}
+      <header className="sticky top-0 z-40 border-b border-[#EBE8E4] bg-[#F6F5F3]/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="text-white">
-            <BrandMark size="md" />
-          </Link>
-
-          <nav className="hidden items-center gap-1 md:flex">
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-lg px-3 py-2 text-sm text-slate-300 transition-colors hover:bg-white/5 hover:text-orange-400"
-              >
-                {item.label}
-              </Link>
+          <Link href="/" aria-label="Trade+"><BrandMark size="md" tone="light" /></Link>
+          <nav className="hidden gap-8 text-sm font-medium text-slate-600 md:flex">
+            {NAV.map((n) => (
+              <a key={n.href} href={n.href} className="hover:text-[#EA580C]">{n.label}</a>
             ))}
           </nav>
-
-          <div className="hidden items-center gap-2 md:flex">
-            <a
-              href={LOGIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg px-3 py-2 text-sm text-slate-300 transition-colors hover:text-orange-400"
-            >
-              Entrar
-            </a>
-            <a
-              href={REGISTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-orange-500 px-4 py-2 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-orange-600 hover:-translate-y-0.5"
-            >
-              {TRIAL_LABEL}
-            </a>
+          <div className="hidden items-center gap-3 md:flex">
+            <a href={LOGIN_URL} className="text-sm font-semibold text-slate-700 hover:text-[#EA580C]">Entrar</a>
+            <a href={REGISTER_URL} className="rounded-full bg-[#EA580C] px-4 py-2 text-sm font-semibold text-white hover:bg-[#C2410C]">{TRIAL_LABEL}</a>
           </div>
-
-          <button
-            type="button"
-            className="rounded-lg p-2 text-slate-300 hover:bg-white/5 hover:text-orange-400 md:hidden"
-            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((v) => !v)}
-          >
+          <button type="button" className="rounded-lg p-2 text-slate-700 md:hidden" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} onClick={() => setMenuOpen((o) => !o)}>
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-
         {menuOpen && (
-          <div className="border-t border-white/5 bg-[#0b1220] px-4 py-4 md:hidden">
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="block rounded-lg px-3 py-2.5 text-sm text-slate-200 hover:bg-white/5 hover:text-orange-400"
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <a
-              href={REGISTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 flex w-full items-center justify-center rounded-full bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white"
-              onClick={() => setMenuOpen(false)}
-            >
-              {TRIAL_LABEL}
-            </a>
+          <div className="border-t border-[#EBE8E4] bg-[#F6F5F3] px-4 py-4 md:hidden">
+            <nav className="flex flex-col gap-1">
+              {NAV.map((n) => (
+                <a key={n.href} href={n.href} onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-white">{n.label}</a>
+              ))}
+              <a href={LOGIN_URL} className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700">Entrar</a>
+              <a href={REGISTER_URL} className="mt-2 rounded-full bg-[#EA580C] px-4 py-2.5 text-center text-sm font-semibold text-white">{TRIAL_LABEL}</a>
+            </nav>
           </div>
         )}
       </header>
 
-      {/* ── HERO: territory map ────────────────────────────────── */}
-      <section
-        className="map-ground relative min-h-[100svh] overflow-hidden bg-[#0b1220] pt-16"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 80% 50% at 20% 10%, rgba(249,115,22,0.22), transparent 55%), radial-gradient(ellipse 60% 45% at 90% 30%, rgba(36,166,79,0.12), transparent 50%), linear-gradient(165deg, #0b1220 0%, #111827 45%, #0f172a 100%)",
-        }}
-      >
-        <MapRoutes className="pointer-events-none absolute inset-0 h-full w-full opacity-70" />
-
-        <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl flex-col justify-between px-4 pt-14 sm:px-6 lg:px-8 lg:pt-16">
-          <div className="reveal-up max-w-2xl pb-10">
-            <BrandMark size="xl" className="mb-6" />
-            <h1 className="text-balance text-3xl font-semibold leading-tight tracking-tight text-slate-100 sm:text-4xl lg:text-[2.75rem]">
-              Gestão de{" "}
-              <span className="font-extrabold text-orange-400">
-                promotores
-              </span>{" "}
-              e pontos de venda em um só mapa
-            </h1>
-            <p className="mt-5 max-w-lg text-pretty text-base leading-relaxed text-slate-300 sm:text-lg">
-              Organize a equipe de promotores, planeje rotas no web e acompanhe
-              cada ponto de venda no app — com check-in, GPS e foto como prova
-              da visita.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={REGISTER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-orange-500 px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_-12px_rgba(234,88,12,0.9)] transition-[background-color,transform] hover:bg-orange-600 hover:-translate-y-0.5"
-              >
-                {TRIAL_LABEL}
-                <ArrowRight className="h-4 w-4" />
-              </a>
-              <Link
-                href="#rota"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-slate-100 transition-colors hover:border-orange-400/50 hover:text-orange-300"
-              >
-                Ver a rota
-              </Link>
-            </div>
-            <p className="mt-3 text-xs text-slate-400">{TRIAL_NOTE}</p>
-          </div>
-
-          <div className="relative -mx-4 mt-auto sm:-mx-6 lg:-mx-8">
-            <div className="rounded-t-2xl border border-white/10 border-b-0 bg-transparent p-2 shadow-[0_-24px_80px_-20px_rgba(234,88,12,0.45)] sm:rounded-t-3xl sm:p-3">
-              <WebPanelMock variant="visitas" className="rounded-t-xl sm:rounded-t-2xl" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── ROTA: mechanism ────────────────────────────────────── */}
-      <section
-        id="rota"
-        className="scroll-mt-20 border-t border-white/5 bg-[#111827] py-20 sm:py-24"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <h2 className="text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Uma rota. Quatro paradas. Operação fechada.
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
-              Do cadastro dos promotores ao check-in no ponto de venda: o
-              Trade+ liga o plano da gestão à execução em campo.
-            </p>
-          </div>
-
-          <ol className="relative mt-14 grid gap-0 sm:grid-cols-2 lg:grid-cols-4">
-            <div
-              className="pointer-events-none absolute left-[12%] right-[12%] top-7 hidden h-px bg-gradient-to-r from-[#EA580C] via-orange-400/80 to-[#16A34A] lg:block"
-              aria-hidden
-            />
-            {ROUTE_STOPS.map((stop) => {
-              const Icon = stop.icon;
-              return (
-                <li
-                  key={stop.pin}
-                  className="relative border-t border-white/10 py-8 lg:border-t-0 lg:px-4 lg:pt-0"
-                >
-                  <div className="relative z-10 mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#EA580C] text-white shadow-[0_0_0_6px_#111827]">
-                    <Icon className="h-6 w-6" strokeWidth={2} aria-hidden />
-                    <span className="sr-only">Parada {stop.pin}</span>
-                  </div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-orange-400">
-                    {stop.pin}
-                  </p>
-                  <h3 className="mt-1.5 text-xl font-bold tracking-tight text-white">
-                    {stop.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                    {stop.desc}
-                  </p>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-      </section>
-
-      {/* ── WEB pane ───────────────────────────────────────────── */}
-      <section
-        id="web"
-        className="scroll-mt-20 bg-slate-50 py-20 text-slate-900 sm:py-24"
-      >
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
-          <div>
-            <p className="text-sm font-semibold text-orange-600">
-              Destino · Painel web
-            </p>
-            <h2 className="mt-3 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
-              O território visto de cima
-            </h2>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-slate-600">
-              No painel web, gerencie promotores, planeje rotas, acompanhe
-              visitas e mantenha lojas e produtos — tudo pelo navegador.
-            </p>
-            <ul className="mt-8 space-y-3">
-              {WEB_POINTS.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 text-sm text-slate-700"
-                >
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#EA580C]" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <a
-              href="https://web.trademanager.com.br/login"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#EA580C]"
-            >
-              Abrir painel
-              <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
-
-          <div className="relative">
-            <WebPanelMock variant="lojas" />
-            <div className="absolute -bottom-6 -left-4 hidden w-52 sm:block lg:-left-8">
-              <WebPanelMini />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── APP pane ───────────────────────────────────────────── */}
-      <section
-        id="app"
-        className="map-ground relative scroll-mt-20 overflow-hidden bg-[#0b1220] py-20 sm:py-24"
-      >
-        <MapRoutes className="pointer-events-none absolute inset-0 h-full w-full opacity-40" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
-          <div className="order-2 relative flex justify-center lg:order-1 lg:justify-end">
-            <div className="relative flex items-end">
-              <PhoneRoteiroMock className="relative z-10" />
-              <PhoneCheckinMock className="relative -ml-10 hidden translate-y-8 sm:block lg:-ml-12" />
-              <div
-                className="pointer-events-none absolute -inset-8 -z-0 rounded-full bg-[#EA580C]/15 blur-3xl"
-                aria-hidden
-              />
-            </div>
-          </div>
-
-          <div className="order-1 lg:order-2">
-            <p className="text-sm font-semibold text-[#16A34A]">
-              Destino · App do promotor
-            </p>
-            <h2 className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Na mão do promotor, em cada ponto de venda
-            </h2>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-slate-300">
-              App Trade+ para campo: roteiro do dia, check-in com evidência,
-              validade e execução no ponto de venda.
-            </p>
-            <ul className="mt-8 space-y-3">
-              {APP_POINTS.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 text-sm text-slate-200"
-                >
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#16A34A]" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="https://apps.apple.com/br/app/trade/id6633411717"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 rounded-xl bg-black px-4 py-2.5 text-white ring-1 ring-white/20 transition-colors hover:bg-slate-900"
-              >
-                <svg
-                  className="h-7 w-7 shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden
-                >
-                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-                </svg>
-                <span className="text-left leading-tight">
-                  <span className="block text-[10px] font-medium text-slate-300">
-                    Baixar na
-                  </span>
-                  <span className="block text-sm font-semibold tracking-tight">
-                    App Store
-                  </span>
-                </span>
-              </a>
-              <a
-                href="https://play.google.com/store/apps/details?id=com.trademanager.tradeapp&pli=1"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 rounded-xl bg-black px-4 py-2.5 text-white ring-1 ring-white/20 transition-colors hover:bg-slate-900"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/google-play-icon.png"
-                  alt=""
-                  width={28}
-                  height={28}
-                  className="h-7 w-7 shrink-0 object-contain"
-                  aria-hidden
-                />
-                <span className="text-left leading-tight">
-                  <span className="block text-[10px] font-medium text-slate-300">
-                    Disponível no
-                  </span>
-                  <span className="block text-sm font-semibold tracking-tight">
-                    Google Play
-                  </span>
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── CONTATO ────────────────────────────────────────────── */}
-      <section
-        id="contato"
-        className="scroll-mt-20 border-t border-white/5 bg-[#111827] py-20 sm:py-24"
-      >
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full border-2 border-orange-500 bg-[#0b1220]">
-            <MapPin className="h-6 w-6 text-orange-400" />
-          </div>
-          <h2 className="text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Próximo destino: falar com a gente
-          </h2>
-          <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-slate-300">
-            Equipe Trade Manager pronta para encaixar o Trade+ na sua operação
-            de campo.
+      {/* Hero */}
+      <div className="relative overflow-hidden" style={{ backgroundImage: "radial-gradient(ellipse 60% 55% at 15% 0%, rgba(234,88,12,0.10), transparent 60%), radial-gradient(ellipse 50% 50% at 95% 40%, rgba(22,163,74,0.08), transparent 60%)" }}>
+      <MapRoutes tone="light" className="pointer-events-none absolute inset-0 h-full w-full" />
+      <section className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-16 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:px-8 lg:pt-20">
+        <div className="reveal-up">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#EBE8E4] bg-white px-3 py-1 text-xs font-semibold text-slate-600">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" /> Gestão de trade marketing no PDV
+          </span>
+          <h1 className="mt-5 text-balance text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
+            Cada visita no PDV <span className="text-[#EA580C]">comprovada</span>. Cada validade sob controle.
+          </h1>
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-600">
+            Rotas, check-in com foto e GPS, antes e depois por categoria e régua de validade em gôndola — no painel web e no app do promotor.
           </p>
+          <div className="mt-8"><Cta /></div>
+          <p className="mt-3 text-xs text-slate-500">{TRIAL_NOTE}</p>
+        </div>
+        <div className="reveal-up" style={{ animationDelay: "0.15s" }}><PainelHomeMock /></div>
+      </section>
+      </div>
 
-          <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap">
-            <a
-              href="mailto:suporte@trademanager.com.br"
-              className="inline-flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-left transition-colors hover:border-orange-400/40"
-            >
-              <Mail className="h-5 w-5 text-orange-400" />
-              <span>
-                <span className="block text-xs font-medium uppercase tracking-wider text-slate-400">
-                  E-mail
-                </span>
-                <span className="text-sm font-medium text-white">
-                  suporte@trademanager.com.br
-                </span>
-              </span>
-            </a>
-            <a
-              href="tel:+559591390527"
-              className="inline-flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-left transition-colors hover:border-orange-400/40"
-            >
-              <Phone className="h-5 w-5 text-orange-400" />
-              <span>
-                <span className="block text-xs font-medium uppercase tracking-wider text-slate-400">
-                  Telefone
-                </span>
-                <span className="text-sm font-medium text-white">
-                  +55 (95) 99139-0527
-                </span>
-              </span>
-            </a>
-            <div className="inline-flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-left">
-              <Clock className="h-5 w-5 text-[#24a64f]" />
-              <span>
-                <span className="block text-xs font-medium uppercase tracking-wider text-slate-400">
-                  Atendimento
-                </span>
-                <span className="text-sm font-medium text-white">
-                  Seg–Sex 9h–18h · Online 24h
-                </span>
-              </span>
-            </div>
+      {/* Prova rápida */}
+      <section className="border-y border-[#EBE8E4] bg-white">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 lg:grid-cols-5 lg:px-8">
+          {[
+            [Camera, "Foto + GPS", "em todo check-in e check-out"],
+            [Check, "Antes e depois", "checklist de fotos por categoria"],
+            [CalendarClock, "Régua de validade", "vencidos, críticos e atenção"],
+            [Trophy, "Ranking automático", "pontos sem digitação extra"],
+            [FileSpreadsheet, "Excel em 1 clique", "relatórios para a indústria"],
+          ].map(([Icon, t, d]) => {
+            const I = Icon as typeof Camera;
+            return (
+              <div key={t as string} className="flex items-start gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-[#EA580C]"><I className="h-4.5 w-4.5" /></span>
+                <div>
+                  <p className="text-sm font-bold">{t as string}</p>
+                  <p className="text-xs text-slate-500">{d as string}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Para quem é */}
+      <section id="para-quem" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8">
+        <p className="text-sm font-semibold text-[#EA580C]">Para quem é</p>
+        <h2 className="mt-2 max-w-2xl text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">Feito para quem tem equipe de trade atuando no PDV</h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {[
+            [Building2, "Representação", "Organize produtos por representada e mostre a cada indústria o que foi feito em cada loja — com foto, GPS e horário."],
+            [Truck, "Distribuidor", "Coordene promotores em várias redes, cubra a rota da semana e reduza perdas com a régua de validade."],
+            [Factory, "Indústria", "Acompanhe a execução da sua marca no ponto de venda, com equipe própria ou terceirizada, e o preço praticado."],
+          ].map(([Icon, t, d]) => {
+            const I = Icon as typeof Building2;
+            return (
+              <div key={t as string} className="rounded-2xl border border-[#EBE8E4] bg-white p-7">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#111827] text-white"><I className="h-5 w-5" /></span>
+                <p className="mt-5 text-xl font-bold">{t as string}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{d as string}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Recursos */}
+      <section id="recursos" className="scroll-mt-20 border-t border-[#EBE8E4] bg-white py-20">
+        <div className="mx-auto max-w-7xl space-y-24 px-4 sm:px-6 lg:px-8">
+          <Feature
+            kicker="Visita comprovada"
+            title="A prova do que foi feito em cada loja"
+            text="Check-in e check-out com foto e GPS. O painel mostra o tempo na loja e a distância entre o promotor e o endereço cadastrado."
+            bullets={["Checklist de fotos por categoria: antes e depois", "Mapa da loja × local do check-in", "Visitas filtradas por promotor, região e período"]}
+            mock={<VisitaDetalheMock />}
+          />
+          <Feature
+            flip
+            kicker="Rotas e cobertura"
+            title="Planejado × realizado, toda semana"
+            text="Monte a rota semanal de cada promotor e veja a cobertura em tempo real — incluindo visitas fora da rota."
+            bullets={["Rotas por dia da semana e por promotor", "Cobertura em % por rota", "Ao vivo: posição da equipe no mapa"]}
+            mock={<RotasCoberturaMock />}
+          />
+          <Feature
+            kicker="Desempenho"
+            title="Ranking que motiva sem planilha"
+            text="Os pontos saem do trabalho registrado no app: visitas na rota, fotos e lançamentos de validade. Ninguém digita nada a mais."
+            bullets={["Ranking mensal por promotor", "% na rota e % com foto", "Comparação com o mês anterior"]}
+            mock={<RankingMock />}
+            flip
+          />
+        </div>
+      </section>
+
+      {/* App */}
+      <section id="app" className="map-ground relative scroll-mt-20 overflow-hidden py-20 text-white">
+        <MapRoutes className="pointer-events-none absolute inset-0 h-full w-full opacity-40" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <div className="flex justify-center gap-4">
+            <PhoneRoteiroMock className="w-[220px]" />
+            <PhoneCheckinMock className="mt-10 hidden w-[220px] sm:block" />
           </div>
-
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={REGISTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-orange-500 px-7 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_-12px_rgba(234,88,12,0.9)] transition-[background-color,transform] hover:bg-orange-600 hover:-translate-y-0.5"
-            >
-              {TRIAL_LABEL}
-              <ArrowRight className="h-4 w-4" />
-            </a>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-3 text-sm font-semibold text-slate-100 transition-colors hover:border-[#25D366]/50 hover:text-[#25D366]"
-            >
-              <MessageCircle className="h-4 w-4" />
-              WhatsApp
-            </a>
+          <div>
+            <p className="text-sm font-semibold text-[#16A34A]">App do promotor</p>
+            <h2 className="mt-2 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">Roteiro do dia na palma da mão</h2>
+            <ul className="mt-6 space-y-3 text-slate-300">
+              {["Roteiro do dia com ordem e status da visita", "Check-in e check-out com câmera e GPS", "Checklist de fotos por categoria: antes e depois", "Validade por EAN, lote e conferência"].map((b) => (
+                <li key={b} className="flex items-start gap-2.5 text-sm"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#EA580C]" /> {b}</li>
+              ))}
+            </ul>
+            <p className="mt-6 text-xs text-slate-400">Disponível para Android e iPhone.</p>
           </div>
         </div>
       </section>
 
-      {/* ── FOOTER ─────────────────────────────────────────────── */}
-      <footer className="border-t border-white/5 bg-[#0b1220] py-14 text-slate-400">
+      {/* Como começar */}
+      <section id="comecar" className="mx-auto grid max-w-7xl scroll-mt-20 items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div>
+          <p className="text-sm font-semibold text-[#EA580C]">Como começar</p>
+          <h2 className="mt-2 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">14 dias grátis, com o caminho já marcado</h2>
+          <p className="mt-4 max-w-md text-base leading-relaxed text-slate-600">
+            Crie a conta, e o painel guia você do cadastro da primeira loja à primeira visita pelo app. Cada passo se marca sozinho.
+          </p>
+          <ol className="mt-6 space-y-2 text-sm text-slate-700">
+            {["Cadastre lojas e produtos", "Convide os promotores", "Monte a rota", "Registre a primeira visita pelo app"].map((s, i) => (
+              <li key={s} className="flex items-center gap-3">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#111827] text-xs font-bold text-white">{i + 1}</span> {s}
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8"><Cta /></div>
+        </div>
+        <ComecePorAquiMock />
+      </section>
+
+      {/* CTA final + contato */}
+      <section id="contato" className="scroll-mt-20 px-4 pb-20 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[#111827] px-8 py-14 text-white sm:px-14" style={{ backgroundImage: `radial-gradient(ellipse 60% 80% at 100% 0%, ${ORANGE}55, transparent 60%)` }}>
+          <MapRoutes className="pointer-events-none absolute inset-0 h-full w-full opacity-30" />
+          <h2 className="relative max-w-2xl text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">Coloque sua equipe de trade no mapa hoje</h2>
+          <p className="relative mt-3 max-w-xl text-slate-300">Teste com a sua operação real. Se tiver dúvida, o suporte responde pelo WhatsApp.</p>
+          <div className="relative mt-8"><Cta dark /></div>
+          <div className="relative mt-10 flex flex-wrap gap-6 text-sm text-slate-300">
+            <span className="flex items-center gap-2"><Mail className="h-4 w-4 text-[#EA580C]" /> suporte@trademanager.com.br</span>
+            <span className="flex items-center gap-2"><Clock className="h-4 w-4 text-[#EA580C]" /> Seg–Sex 8h–18h</span>
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-[#EBE8E4] bg-white py-14 text-slate-600">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5">
             <div>
-              <Link href="/" className="text-white">
-                <BrandMark size="lg" />
-              </Link>
-              <p className="mt-4 text-sm leading-relaxed">
-                Trade+ — gestão de promotores e execução nos pontos de venda,
-                pela Trade Manager.
-              </p>
+              <Link href="/" aria-label="Trade+"><BrandMark size="lg" tone="light" /></Link>
+              <p className="mt-4 text-sm leading-relaxed">Trade+ — gestão de promotores e execução nos pontos de venda, pela Trade Manager.</p>
               <div className="mt-5 flex gap-2">
-                <a
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 transition-colors hover:bg-orange-500 hover:text-white"
-                >
-                  <Instagram className="h-4 w-4" />
-                </a>
-                <a
-                  href={FACEBOOK_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook"
-                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 transition-colors hover:bg-orange-500 hover:text-white"
-                >
-                  <Facebook className="h-4 w-4" />
-                </a>
+                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F6F5F3] transition-colors hover:bg-[#EA580C] hover:text-white"><Instagram className="h-4 w-4" /></a>
+                <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F6F5F3] transition-colors hover:bg-[#EA580C] hover:text-white"><Facebook className="h-4 w-4" /></a>
               </div>
             </div>
-
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title}>
-                <h4 className="mb-4 text-sm font-semibold text-white">
-                  {col.title}
-                </h4>
+                <h4 className="mb-4 text-sm font-semibold text-[#111827]">{col.title}</h4>
                 <ul className="space-y-2">
                   {col.links.map((link) => (
-                    <li key={link.label}>
-                      <Link
-                        href={link.href}
-                        className="text-sm transition-colors hover:text-orange-400"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
+                    <li key={link.label}><Link href={link.href} className="text-sm transition-colors hover:text-[#EA580C]">{link.label}</Link></li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
-
-          <div className="border-t border-white/5 pt-6 text-center text-xs text-slate-500">
-            © 2026 Trade Manager Soluções em Trade Marketing Ltda. Todos os
-            direitos reservados.
-          </div>
+          <div className="border-t border-[#EBE8E4] pt-6 text-center text-xs text-slate-500">© 2026 Trade Manager Soluções em Trade Marketing Ltda. Todos os direitos reservados.</div>
         </div>
       </footer>
-    </div>
+    </main>
   );
 }
