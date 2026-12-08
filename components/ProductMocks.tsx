@@ -38,7 +38,7 @@ function StatusPill({
   }[tone];
   return (
     <span
-      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium"
+      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.625rem] font-medium"
       style={{ backgroundColor: map.bg, color: map.fg }}
     >
       <Dot color={map.fg} />
@@ -102,25 +102,25 @@ export function WebPanelMock({
   return (
     <div
       className={`flex overflow-hidden rounded-2xl border border-white/10 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.55)] ${className}`}
-      style={{ backgroundColor: CONTENT, height: 360 }}
+      style={{ backgroundColor: CONTENT, height: "22.5rem" }}
       aria-hidden
     >
       {/* Sidebar — chrome Gestão */}
       <aside
-        className="hidden w-[132px] shrink-0 flex-col p-3 sm:flex"
+        className="hidden w-[8.25rem] shrink-0 flex-col p-3 sm:flex"
         style={{ backgroundColor: SIDEBAR }}
       >
-        <p className="px-2 text-[13px] font-semibold tracking-tight text-white">
+        <p className="px-2 text-[0.8125rem] font-semibold tracking-tight text-white">
           Trade<span style={{ color: ORANGE }}>+</span>
         </p>
-        <p className="mt-0.5 px-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+        <p className="mt-0.5 px-2 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-slate-400">
           Gestão
         </p>
         <nav className="mt-5 flex flex-col gap-1">
           {nav.map((item) => (
             <div
               key={item.label}
-              className="rounded-md px-2.5 py-1.5 text-[11px] font-medium"
+              className="rounded-md px-2.5 py-1.5 text-[0.6875rem] font-medium"
               style={{
                 backgroundColor: item.active ? ORANGE : "transparent",
                 color: item.active ? "#fff" : "rgba(248,250,252,0.55)",
@@ -139,13 +139,13 @@ export function WebPanelMock({
           style={{ borderColor: LINE, backgroundColor: SURFACE }}
         >
           <div>
-            <p className="text-[10px] text-slate-400">Campo / {titles[variant]}</p>
+            <p className="text-[0.625rem] text-slate-400">Campo / {titles[variant]}</p>
             <p className="text-sm font-semibold text-slate-900">
               {titles[variant]}
             </p>
           </div>
           <span
-            className="rounded-lg px-2.5 py-1 text-[10px] font-semibold text-white"
+            className="rounded-lg px-2.5 py-1 text-[0.625rem] font-semibold text-white"
             style={{ backgroundColor: ORANGE }}
           >
             Filtrar
@@ -164,7 +164,7 @@ export function WebPanelMock({
 
         <div className="min-w-0 flex-1 overflow-hidden px-2 pb-2 pt-1">
           <div
-            className="grid gap-x-2 px-2 py-2 text-[9px] font-semibold uppercase tracking-wide text-slate-400"
+            className="grid gap-x-2 px-2 py-2 text-[0.5625rem] font-semibold uppercase tracking-wide text-slate-400"
             style={{
               gridTemplateColumns: "1.4fr 1.1fr 0.7fr 0.9fr",
             }}
@@ -176,7 +176,7 @@ export function WebPanelMock({
           {rows.map((row, i) => (
             <div
               key={i}
-              className="grid items-center gap-x-2 rounded-lg px-2 py-2.5 text-[11px]"
+              className="grid items-center gap-x-2 rounded-lg px-2 py-2.5 text-[0.6875rem]"
               style={{
                 gridTemplateColumns: "1.4fr 1.1fr 0.7fr 0.9fr",
                 backgroundColor: i % 2 === 0 ? SURFACE : "transparent",
@@ -206,8 +206,8 @@ export function WebPanelMini({ className = "" }: { className?: string }) {
         className="flex items-center justify-between px-3 py-2"
         style={{ backgroundColor: ORANGE }}
       >
-        <span className="text-[11px] font-semibold text-white">Produtos</span>
-        <span className="rounded bg-white/20 px-1.5 py-0.5 text-[9px] text-white">
+        <span className="text-[0.6875rem] font-semibold text-white">Produtos</span>
+        <span className="rounded bg-white/20 px-1.5 py-0.5 text-[0.5625rem] text-white">
           + Novo
         </span>
       </div>
@@ -221,7 +221,7 @@ export function WebPanelMini({ className = "" }: { className?: string }) {
             <div className="h-2 flex-1 rounded" style={{ backgroundColor: "#F3F4F6" }}>
               <span className="sr-only">{name}</span>
             </div>
-            <span className="text-[10px] font-medium text-slate-600">{name}</span>
+            <span className="text-[0.625rem] font-medium text-slate-600">{name}</span>
             <StatusPill label={st} tone="ok" />
           </div>
         ))}
@@ -241,12 +241,12 @@ function PhoneChrome({
 }) {
   return (
     <div
-      className={`relative w-[232px] shrink-0 overflow-hidden rounded-[2rem] bg-[#0a0a0a] p-[3px] shadow-[0_28px_60px_-20px_rgba(0,0,0,0.7)] ${className}`}
+      className={`relative w-[14.5rem] shrink-0 overflow-hidden rounded-[2rem] bg-[#0a0a0a] p-[0.1875rem] shadow-[0_28px_60px_-20px_rgba(0,0,0,0.7)] ${className}`}
       aria-hidden
     >
       <div className="relative overflow-hidden rounded-[1.85rem] bg-[#F3F4F6]">
         {/* Dynamic Island */}
-        <div className="absolute left-1/2 top-2.5 z-20 h-[22px] w-[78px] -translate-x-1/2 rounded-full bg-black" />
+        <div className="absolute left-1/2 top-2.5 z-20 h-[1.375rem] w-[4.875rem] -translate-x-1/2 rounded-full bg-black" />
         {children}
       </div>
     </div>
@@ -278,7 +278,7 @@ export function PhoneRoteiroMock({ className = "" }: { className?: string }) {
 
   return (
     <PhoneChrome className={className}>
-      <div className="flex min-h-[460px] flex-col">
+      <div className="flex min-h-[28.75rem] flex-col">
         <div
           className="px-4 pb-4 pt-11 text-white"
           style={{
@@ -287,14 +287,14 @@ export function PhoneRoteiroMock({ className = "" }: { className?: string }) {
         >
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-[9px] font-medium uppercase tracking-wide text-orange-100/90">
+              <p className="text-[0.5625rem] font-medium uppercase tracking-wide text-orange-100/90">
                 Quinta-feira, 25 nov
               </p>
-              <p className="mt-0.5 text-[15px] font-bold leading-tight">
+              <p className="mt-0.5 text-[0.9375rem] font-bold leading-tight">
                 Olá, Camila
               </p>
             </div>
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-[11px] font-bold">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-[0.6875rem] font-bold">
               CL
             </span>
           </div>
@@ -302,11 +302,11 @@ export function PhoneRoteiroMock({ className = "" }: { className?: string }) {
           <div className="mt-3.5 flex overflow-hidden rounded-xl bg-white/15">
             <div className="flex-1 border-r border-white/20 px-2 py-2 text-center">
               <p className="text-xl font-bold leading-none">3</p>
-              <p className="mt-0.5 text-[9px] text-orange-50/90">Lojas hoje</p>
+              <p className="mt-0.5 text-[0.5625rem] text-orange-50/90">Lojas hoje</p>
             </div>
             <div className="flex-1 px-2 py-2 text-center">
               <p className="text-xl font-bold leading-none">48</p>
-              <p className="mt-0.5 text-[9px] text-orange-50/90">Clientes</p>
+              <p className="mt-0.5 text-[0.5625rem] text-orange-50/90">Clientes</p>
             </div>
           </div>
         </div>
@@ -321,15 +321,15 @@ export function PhoneRoteiroMock({ className = "" }: { className?: string }) {
             style={{ backgroundColor: ORANGE }}
           />
           <div className="min-w-0 flex-1">
-            <p className="text-[9px] font-medium text-slate-400">
+            <p className="text-[0.5625rem] font-medium text-slate-400">
               Visita em andamento
             </p>
-            <p className="truncate text-[11px] font-semibold text-slate-800">
+            <p className="truncate text-[0.6875rem] font-semibold text-slate-800">
               Atual Distribuidora
             </p>
           </div>
           <span
-            className="shrink-0 text-[10px] font-bold"
+            className="shrink-0 text-[0.625rem] font-bold"
             style={{ color: ORANGE }}
           >
             Abrir
@@ -337,7 +337,7 @@ export function PhoneRoteiroMock({ className = "" }: { className?: string }) {
         </div>
 
         <div className="flex-1 space-y-2 px-3 pb-4 pt-3">
-          <p className="px-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-slate-400">
+          <p className="px-0.5 text-[0.5625rem] font-bold uppercase tracking-[0.12em] text-slate-400">
             Visitas do dia
           </p>
           {stores.map((s) => (
@@ -350,7 +350,7 @@ export function PhoneRoteiroMock({ className = "" }: { className?: string }) {
               }}
             >
               <span
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[12px] font-bold text-white"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[0.75rem] font-bold text-white"
                 style={{
                   backgroundColor: s.state === "open" ? ORANGE : "#9CA3AF",
                 }}
@@ -364,10 +364,10 @@ export function PhoneRoteiroMock({ className = "" }: { className?: string }) {
                 )}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[11px] font-bold uppercase tracking-tight text-slate-800">
+                <p className="truncate text-[0.6875rem] font-bold uppercase tracking-tight text-slate-800">
                   {s.name}
                 </p>
-                <p className="truncate text-[9px] text-slate-400">{s.addr}</p>
+                <p className="truncate text-[0.5625rem] text-slate-400">{s.addr}</p>
               </div>
               {s.state === "open" ? (
                 <StatusPill label="Aberta" tone="run" />
@@ -395,20 +395,20 @@ export function PhoneRoteiroMock({ className = "" }: { className?: string }) {
 export function PhoneCheckinMock({ className = "" }: { className?: string }) {
   return (
     <PhoneChrome className={className}>
-      <div className="flex min-h-[460px] flex-col">
+      <div className="flex min-h-[28.75rem] flex-col">
         <div
           className="px-4 pb-3.5 pt-11 text-white"
           style={{
             background: `linear-gradient(160deg, ${SECONDARY} 0%, ${ORANGE} 100%)`,
           }}
         >
-          <p className="text-[9px] font-medium uppercase tracking-wide text-orange-100/90">
+          <p className="text-[0.5625rem] font-medium uppercase tracking-wide text-orange-100/90">
             Check-in
           </p>
-          <p className="mt-0.5 text-[15px] font-bold leading-tight">
+          <p className="mt-0.5 text-[0.9375rem] font-bold leading-tight">
             Aliança Express
           </p>
-          <p className="mt-1 text-[10px] text-orange-50/85">
+          <p className="mt-1 text-[0.625rem] text-orange-50/85">
             Foto + GPS obrigatórios
           </p>
         </div>
@@ -418,7 +418,7 @@ export function PhoneCheckinMock({ className = "" }: { className?: string }) {
           <div
             className="relative flex flex-1 items-center justify-center overflow-hidden rounded-2xl"
             style={{
-              minHeight: 168,
+              minHeight: "10.5rem",
               background:
                 "linear-gradient(145deg, #1e293b 0%, #334155 50%, #1e293b 100%)",
             }}
@@ -444,10 +444,10 @@ export function PhoneCheckinMock({ className = "" }: { className?: string }) {
                   <circle cx="12" cy="13" r="4" />
                 </svg>
               </div>
-              <p className="text-[11px] font-semibold text-white">
+              <p className="text-[0.6875rem] font-semibold text-white">
                 Enquadre a fachada
               </p>
-              <p className="mt-0.5 text-[9px] text-slate-300">
+              <p className="mt-0.5 text-[0.5625rem] text-slate-300">
                 Toque para capturar
               </p>
             </div>
@@ -466,13 +466,13 @@ export function PhoneCheckinMock({ className = "" }: { className?: string }) {
               </svg>
             </span>
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold text-slate-800">
+              <p className="text-[0.6875rem] font-semibold text-slate-800">
                 GPS capturado
               </p>
-              <p className="text-[9px] text-slate-400">Precisão 12 m · Boa Vista</p>
+              <p className="text-[0.5625rem] text-slate-400">Precisão 12 m · Boa Vista</p>
             </div>
             <span
-              className="ml-auto text-[10px] font-bold"
+              className="ml-auto text-[0.625rem] font-bold"
               style={{ color: GREEN }}
             >
               OK
@@ -480,7 +480,7 @@ export function PhoneCheckinMock({ className = "" }: { className?: string }) {
           </div>
 
           <div
-            className="rounded-xl py-3 text-center text-[13px] font-bold text-white shadow-[0_8px_20px_-8px_rgba(234,88,12,0.8)]"
+            className="rounded-xl py-3 text-center text-[0.8125rem] font-bold text-white shadow-[0_8px_20px_-8px_rgba(234,88,12,0.8)]"
             style={{ backgroundColor: ORANGE }}
           >
             Confirmar check-in

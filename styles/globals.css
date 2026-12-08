@@ -231,3 +231,12 @@
     animation: none !important;
   }
 }
+
+/* Escala fluida: em monitores grandes (ou com zoom reduzido) tudo cresce na mesma proporção.
+   Espaçamentos, textos e larguras usam rem, então acompanham o tamanho base do html.
+   Abaixo de 1536px fica no padrão (16px) e o layout responsivo cuida do resto. */
+@media (min-width: 1536px) {
+  html {
+    font-size: clamp(16px, 1.0417vw, 22px);
+  }
+}
