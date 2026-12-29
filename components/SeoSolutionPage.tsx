@@ -4,6 +4,7 @@ import { CheckCircle2 } from "lucide-react";
 import { PageLayout } from "@/components/PageLayout";
 import { MapRoutes } from "@/components/MapRoutes";
 import { JsonLd } from "@/components/JsonLd";
+import { StoreButtons } from "@/components/StoreButtons";
 import type { SeoPageContent } from "@/lib/seo-pages";
 import { absoluteUrl, OG_IMAGE, SITE_NAME } from "@/lib/seo";
 import {
@@ -219,6 +220,7 @@ export function SeoSolutionPage({ page }: { page: SeoPageContent }) {
             <p className="mx-auto mb-7 max-w-md text-sm leading-relaxed text-slate-300">
               {page.ctaDesc}
             </p>
+            {page.showStoreButtons && <StoreButtons className="mb-7 justify-center" />}
             <a
               href={REGISTER_URL}
               target="_blank"

@@ -17,3 +17,8 @@ export const INSTAGRAM_URL = "https://www.instagram.com/trademais_/";
 
 // Link de compartilhamento da página "Trademais" (redireciona para a página).
 export const FACEBOOK_URL = "https://www.facebook.com/share/1JXwAzdu1Y/";
+
+/** App Trade+ nas lojas (também usados no JSON-LD, em lib/seo.ts). */
+export const APP_STORE_URL = "https://apps.apple.com/br/app/trade/id6633411717";
+export const GOOGLE_PLAY_URL =
+  "https://play.google.com/store/apps/details?id=com.trademanager.tradeapp";
