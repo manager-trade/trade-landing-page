@@ -28,6 +28,8 @@ export type SeoPageContent = {
   related: { href: string; label: string }[];
   ctaTitle: string;
   ctaDesc: string;
+  /** Mostra os botões da App Store e do Google Play na chamada final. */
+  showStoreButtons?: boolean;
 };
 
 export const SEO_SOLUTION_PAGES: SeoPageContent[] = [
@@ -205,6 +207,7 @@ export const SEO_SOLUTION_PAGES: SeoPageContent[] = [
     ctaTitle: "Baixe o app ou acesse o painel",
     ctaDesc:
       "Promotores usam o Trade+ no celular; gestores acompanham tudo em web.trademanager.com.br.",
+    showStoreButtons: true,
   },
   {
     path: "/software-de-trade-marketing",

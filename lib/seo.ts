@@ -1,3 +1,5 @@
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/links";
+
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.trademanager.com.br";
 
@@ -29,8 +31,8 @@ export const ORGANIZATION = {
   sameAs: [
     "https://www.instagram.com/trademais_/",
     "https://www.facebook.com/share/1JXwAzdu1Y/",
-    "https://apps.apple.com/br/app/trade/id6633411717",
-    "https://play.google.com/store/apps/details?id=com.trademanager.tradeapp",
+    APP_STORE_URL,
+    GOOGLE_PLAY_URL,
   ],
 } as const;
 

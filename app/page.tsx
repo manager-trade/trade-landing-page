@@ -11,6 +11,7 @@ import { ArrowRight, Camera, MapPin, CalendarClock, Trophy, FileSpreadsheet, Bui
 import type { CSSProperties, ReactNode } from "react";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { MapRoutes } from "@/components/MapRoutes";
+import { StoreButtons } from "@/components/StoreButtons";
 
 const ORANGE = "#EA580C";
 
@@ -174,7 +175,8 @@ export default function LandingPage() {
                 <li key={b} className="flex items-start gap-2.5 text-base"><MapPin className="mt-1 h-4 w-4 shrink-0 text-[#EA580C]" /> {b}</li>
               ))}
             </ul>
-            <p className="mt-6 text-xs text-slate-400">Disponível para Android e iPhone.</p>
+            <StoreButtons className="mt-8" />
+            <p className="mt-3 text-xs text-slate-400">Disponível para Android e iPhone.</p>
           </div>
         </div>
       </Screen>
