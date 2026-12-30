@@ -24,7 +24,9 @@ const sections = [
     title: "1. Introdução",
     content: `A Trade Manager Soluções em Trade Marketing Ltda. ("Trade Manager", "nós") está comprometida com a proteção da privacidade dos dados pessoais tratados por meio de seu produto. Esta Política de Privacidade descreve quais dados coletamos, como os utilizamos, com quem os compartilhamos e quais são os direitos dos titulares.
 
-Esta Política se aplica ao produto Trade+, composto pela plataforma web (web.trademanager.com.br) e pelo aplicativo móvel Trade+, utilizados por empresas de Trade Marketing e pelos promotores de vendas em campo.`,
+Esta Política se aplica ao produto Trade+, composto pela plataforma web (web.trademanager.com.br) e pelo aplicativo móvel Trade+, utilizados por empresas de Trade Marketing e pelos promotores de vendas em campo.
+
+Esta Política também se aplica ao atendimento da Trade Manager pelo WhatsApp, a clientes e interessados em qualquer um dos nossos produtos.`,
   },
   {
     title: "2. Dados Coletados",
@@ -48,7 +50,16 @@ Coletamos os seguintes dados das empresas e administradores que contratam nossos
 
 2.4. Dados de Uso da Plataforma
 • Logs de acesso (IP, data e hora, páginas acessadas)
-• Cookies de sessão e preferências`,
+• Cookies de sessão e preferências
+
+2.5. Atendimento pelo WhatsApp
+Quando você conversa com a Trade Manager pelo WhatsApp, tratamos:
+• Nome de perfil, número de telefone e, quando houver, nome de usuário do WhatsApp
+• Mensagens trocadas, com data, hora e situação de entrega e leitura
+• Fotos, áudios, vídeos, documentos, contatos e localização que você decidir enviar
+• O anúncio que deu origem à conversa, quando ela começa por um anúncio
+
+Pedimos que você não envie senhas, dados de cartão ou dados sensíveis, como os de saúde, por esse canal.`,
   },
   {
     title: "3. Finalidade do Tratamento",
@@ -59,6 +70,7 @@ Coletamos os seguintes dados das empresas e administradores que contratam nossos
 • Geração de relatórios: fornecer à empresa contratante informações sobre a execução do Trade Marketing;
 • Suporte técnico: identificar e corrigir problemas na plataforma;
 • Comunicação: enviar notificações sobre o serviço, atualizações e faturas;
+• Atendimento pelo WhatsApp: responder dúvidas, prestar suporte, apresentar nossos produtos a quem nos procurou e tratar de teste, contratação e mensalidade;
 • Cumprimento de obrigações legais.`,
   },
   {
@@ -68,6 +80,7 @@ Coletamos os seguintes dados das empresas e administradores que contratam nossos
 • Execução de contrato: para os dados necessários à prestação do serviço contratado;
 • Consentimento: para dados de geolocalização e fotografias dos promotores, cujo consentimento deve ser obtido pela empresa contratante;
 • Legítimo interesse: para melhorias da plataforma, segurança e prevenção a fraudes;
+• Atendimento pelo WhatsApp: execução de contrato ou de procedimentos preliminares a ele, a pedido do titular, e legítimo interesse para manter o histórico do atendimento. Mensagens de divulgação só são enviadas a quem concordou em recebê-las, e você pode pedir para parar a qualquer momento, na própria conversa;
 • Cumprimento de obrigação legal: quando exigido por autoridade competente.`,
   },
   {
@@ -76,6 +89,8 @@ Coletamos os seguintes dados das empresas e administradores que contratam nossos
 
 • Com a empresa contratante: os gestores têm acesso aos dados operacionais gerados pelos promotores vinculados à sua conta;
 • Com prestadores de serviço: empresas que nos auxiliam na hospedagem, infraestrutura de nuvem, processamento de pagamentos e suporte técnico, todos sujeitos a obrigações contratuais de confidencialidade;
+• Com a Meta, responsável pelo WhatsApp: as mensagens passam pela Plataforma do WhatsApp Business, sujeita também às políticas da Meta;
+• Com o provedor de hospedagem do nosso sistema de atendimento, cujos servidores ficam nos Estados Unidos. Essa transferência internacional segue as regras da LGPD;
 • Por obrigação legal: quando exigido por lei, regulamento ou decisão judicial.`,
   },
   {
@@ -90,7 +105,8 @@ Coletamos os seguintes dados das empresas e administradores que contratam nossos
     title: "7. Retenção de Dados",
     content: `• Dados de conta ativa: mantidos durante toda a vigência do contrato.
 • Dados operacionais (visitas, fotos, geolocalização): mantidos por até 2 (dois) anos após o registro, salvo obrigação legal que exija prazo maior.
-• Após o encerramento do contrato: os dados são mantidos por até 90 (noventa) dias para exportação, após o qual são excluídos de forma segura.`,
+• Após o encerramento do contrato: os dados são mantidos por até 90 (noventa) dias para exportação, após o qual são excluídos de forma segura.
+• Conversas pelo WhatsApp: mantidas por até 1 (um) ano após a última mensagem, salvo obrigação legal que exija prazo maior. Você pode pedir a exclusão antes disso pelo e-mail privacidade@trademanager.com.br.`,
   },
   {
     title: "8. Cookies",
@@ -137,7 +153,7 @@ export default function PrivacidadePage() {
             Política de Privacidade
           </h1>
           <p className="mt-3 text-sm text-gray-500">
-            Última atualização: 1 de maio de 2026
+            Última atualização: 30 de dezembro de 2026
           </p>
           <p className="mt-4 text-gray-600 leading-relaxed">
             Esta Política descreve como a Trade Manager coleta, usa, armazena e
